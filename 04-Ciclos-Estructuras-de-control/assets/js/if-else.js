@@ -37,4 +37,29 @@ else if (dia === 6){
 }
 else{
     console.log('Dia no valido');
-}   
+}
+
+// SIN usar if-else o switch, unicamente objetos
+function diaLetras(dia) {
+    const dias = {
+        0: 'Domingo',
+        1: 'Lunes',
+        2: 'Martes',
+        3: 'Miercoles',
+        4: 'Jueves',
+        5: 'Viernes',
+        6: 'Sabado'
+    };
+    return dias[dia]
+}
+
+// tambien se puede hacer como un arreglo
+const diasSemana2 = ['Domingo','Lunes','Martes','Miercoles','Jueves','Viernes','Sabado'];
+
+const dia2 = 2;
+
+// si no existe el dia, retorna 'Dia no valido'    
+console.log(diaLetras(dia) || 'Dia no valido'); //Martes
+
+// imprimiendo el dia con el arreglo
+console.log(diasSemana2[5] || 'Dia no valido'); // viernes
