@@ -37,6 +37,7 @@ const tony = {
 // se puede desestructurar directamente en los parámetros de la función,
 // y se puede asignar un valor por defecto a la propiedad edad
 // entonces si no se pasa la propiedad edad, se asigna el valor por defecto 'No se menciona'
+// que funcion mas practica.
 const imprimePropiedades = ({nombre,codeName,vivo,edad='No se menciona',trajes}) => {
     console.log({nombre});
     console.log({codeName});
