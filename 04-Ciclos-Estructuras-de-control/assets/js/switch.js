@@ -1,1 +1,16 @@
-console.log('ESTOY EN EL ARCHIVO SWITCH');
+const dia = 3;
+
+switch (dia) {
+    case 0:
+        console.log('Domingo');
+        break
+    case 1:
+        console.log('Lunes');
+        break
+    case 2:
+        console.log('Martes');
+        break
+    default:
+        console.log('No es Domingo, ni lunes o Martes');
+        
+}
