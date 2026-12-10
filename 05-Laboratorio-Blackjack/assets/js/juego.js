@@ -12,6 +12,7 @@ let deck = [];
 const tipos = ['C','D','H','S']
 const especiales = ['A','J','Q','K']
 
+// Esta funcion crea una nueva baraja
 const crearDeck = () => {
     
     for(let i = 2; i <=10; i++){
@@ -26,7 +27,7 @@ const crearDeck = () => {
         }
     }
     
-    console.log(deck);    
+    // console.log(deck);    
     // arreglo barajeado con la libreria UNDERSCORE, metodo _.shuffle
     deck = _.shuffle(deck)
     console.log(deck);
@@ -34,4 +35,25 @@ const crearDeck = () => {
     
 }
 
+let barajaJugador
+let barajarComputadora
+
+const pedirCarta = () => {
+
+    if (deck.length === 0 ){
+        throw 'No hay cartas en la Baraja';
+    }
+
+    const carta = deck.pop()
+    console.log(deck);
+    console.log(carta);
+    
+    return carta
+}
+
+
+// Invocacion de funciones 
+
 crearDeck()
+
+// pedirCarta();
