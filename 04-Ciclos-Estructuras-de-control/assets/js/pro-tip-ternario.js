@@ -28,7 +28,7 @@ const resultado = nota >= 65 ? 'Aprobadisimo y con honores'
                 : nota >= 40 ? 'Aprobado a duras penas'
                 :              'Reprobado';
 
-console.log(notas);
+console.log(resultado);
 
 
 
