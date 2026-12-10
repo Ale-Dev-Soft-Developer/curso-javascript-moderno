@@ -22,10 +22,11 @@ console.log(amigosArr);
 
 // Operador Ternario "anidado"
 const nota = 70;
-const notas =   nota >= 65 ? 'Aprobadisimo y con honores' :
-                nota >= 60 ? 'Aprobado con honores' :
-                nota >= 55 ? ' Aprobado sin honores' :
-                nota >= 40 ? 'Aprobado a duras penas' : 'Reprobado' ;
+const resultado = nota >= 65 ? 'Aprobadisimo y con honores'
+                : nota >= 60 ? 'Aprobado con honores'
+                : nota >= 55 ? 'Aprobado sin honores'
+                : nota >= 40 ? 'Aprobado a duras penas'
+                :              'Reprobado';
 
 console.log(notas);
 
