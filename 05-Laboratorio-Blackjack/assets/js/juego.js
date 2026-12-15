@@ -56,4 +56,41 @@ const pedirCarta = () => {
 
 crearDeck()
 
-// pedirCarta();
+
+
+
+
+// este codigo se puede simplificar.
+// const valorCarta = (carta) => {
+
+//     const valor = carta.substring(0,carta.length - 1)
+//     let puntos = 0;
+
+    
+//     // metodo isNotaNumber (isNaN)
+//     if ( isNaN(valor) ) {
+//         console.log('No es un numero');
+//         puntos = (valor === 'A') ? 11 : 10;
+//         // Le digo, si es una A, entonces dale 11 puntos sino, Dale 10
+//         // En blackjack la A es la unica que vale 11
+//     } else {
+//         console.log('Es un numero');
+//         puntos = valor * 1;
+//     }
+//     console.log(puntos);
+    
+// }
+
+const valorCarta = (carta) => {
+    const valor = carta.substring(0,carta.length - 1);
+
+    // ternario anidado
+    return ( isNaN(valor) ) ?
+        (valor === 'A') ? 11 : 10
+        : valor * 1 
+}
+
+const valor = valorCarta(pedirCarta());
+console.log(valor);
+
+
