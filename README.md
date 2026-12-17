@@ -12,7 +12,7 @@ Voy subiendo el código a medida que avanzo en el curso. Cada carpeta correspond
 | [02 - Introducción a JS y la consola](02-Introduccion-JS-Y-Consola) | `alert`, `prompt`, `confirm` y `console.table` | ✅ Completada |
 | [03 - Fundamentos de JavaScript](03-Fundamentos-JS) | Tipos primitivos, arreglos, objetos literales, funciones y desestructuración | ✅ Completada |
 | [04 - Ciclos y estructuras de control](04-Ciclos-Estructuras-de-control) | Valor vs. referencia, spread y rest, `if / else`, lógica booleana, ternarios, `switch` y ciclos | ✅ Completada |
-| [05 - Laboratorio: Blackjack](05-Laboratorio-Blackjack) | Primer proyecto práctico: un juego de Blackjack en el navegador | 🚧 En curso |
+| [05 - Laboratorio: Blackjack](05-Laboratorio-Blackjack) | Primer proyecto práctico: un juego de Blackjack en el navegador | 🎮 Jugable · 🚧 Optimizando |
 
 ---
 
@@ -56,13 +56,32 @@ Voy subiendo el código a medida que avanzo en el curso. Cada carpeta correspond
 
 ### 05 - Laboratorio: Blackjack 🃏
 
-Primer proyecto de la sección práctica: un Blackjack que se juega contra la computadora.
+Primer proyecto práctico del curso: un Blackjack que se juega contra la computadora, directamente en el navegador. **El juego ya es jugable de principio a fin**; ahora viene la etapa de optimización del código.
+
+**Cómo se juega**
+
+- **Pedir carta:** sacas una carta de la baraja y se suma su valor a tu puntaje.
+- **Detener:** terminas tu turno y juega la computadora, que pide cartas hasta igualar o superar tu puntaje.
+- Si llegas a 21 o te pasas, tu turno termina automáticamente.
+- Al final, un `alert` anuncia el resultado: ganas, pierdes o empatas.
+- **Nuevo juego:** reinicia la baraja, los puntos, la mesa y los botones sin recargar la página.
+
+**Qué practiqué**
+
+- Crear y barajar una baraja de 52 cartas con ciclos anidados y `_.shuffle` de [Underscore.js](https://underscorejs.org/).
+- Calcular el valor de cada carta con `substring`, `isNaN` y un ternario anidado (A = 11; J, Q y K = 10).
+- Manipular el DOM: `querySelector`, `querySelectorAll`, `createElement`, `classList.add`, `append`, `innerText` e `innerHTML`.
+- Manejar eventos con `addEventListener` y activar o desactivar botones con `disabled`.
+- Controlar el turno de la computadora con un ciclo `do...while` y `break`.
+- Decidir el ganador una sola vez, al terminar la partida, con `if / else if`.
+- Usar `setTimeout` para que las cartas se dibujen en pantalla antes de que aparezca el `alert`.
+- Reiniciar el estado del juego (variables, pantalla y botones) en una función reutilizable.
 
 | Archivo | Contenido |
 |---------|-----------|
 | [index.html](05-Laboratorio-Blackjack/index.html) | Estructura del juego con Bootstrap: botones (Nuevo juego, Pedir carta, Detener) y áreas de cartas del jugador y la computadora |
 | [styles.css](05-Laboratorio-Blackjack/assets/css/styles.css) | Mesa verde, título y cartas superpuestas |
-| [juego.js](05-Laboratorio-Blackjack/assets/js/juego.js) | Lógica del juego (en desarrollo) |
+| [juego.js](05-Laboratorio-Blackjack/assets/js/juego.js) | Lógica del juego: baraja, puntajes, turnos, ganador y reinicio |
 
 ---
 
