@@ -12,6 +12,20 @@ let deck = [];
 const tipos = ['C','D','H','S']
 const especiales = ['A','J','Q','K']
 
+
+// Variables para almacenar puntos: 
+let puntosJugador = 0;
+let puntosComputadora =0
+
+
+// Referencias del HTML
+
+const btnPedir = document.querySelector('#btnPedir')
+const puntosHTML = document.querySelectorAll('small');
+
+
+
+
 // Esta funcion crea una nueva baraja
 const crearDeck = () => {
     
@@ -45,8 +59,8 @@ const pedirCarta = () => {
     }
 
     const carta = deck.pop()
-    console.log(deck);
-    console.log(carta);
+    // console.log(deck);
+    // console.log(carta);
     
     return carta
 }
@@ -93,4 +107,13 @@ const valorCarta = (carta) => {
 const valor = valorCarta(pedirCarta());
 console.log(valor);
 
+// Evento
+btnPedir.addEventListener('click', () => {
+    
+    const carta = pedirCarta()
+    puntosJugador = puntosJugador + valorCarta( carta );
+    puntosHTML[0].innerText = puntosJugador;
+
+    console.log(puntosJugador);
+})
 
