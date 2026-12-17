@@ -20,6 +20,8 @@ let puntosComputadora =0
 
 // Referencias del HTML
 const btnPedir = document.querySelector('#btnPedir')
+const btnDetener = document.querySelector('#btnDetener')
+
 const puntosHTML = document.querySelectorAll('small');
 const divCartasJugador = document.querySelector('#jugador-cartas')
 const divCartasComputadora = document.querySelector('#computadora-cartas')
@@ -105,6 +107,28 @@ const valorCarta = (carta) => {
         : valor * 1 
 }
 
+// Turno de la computadora
+
+const turnoComputadora = (puntajeMinimo) => {
+    
+    do {const carta = pedirCarta()
+    puntosComputadora = puntosComputadora + valorCarta( carta );
+    puntosHTML[1].innerText = puntosComputadora;
+
+    const imgCarta = document.createElement('img');
+    imgCarta.src = `assets/cartas/${ carta }.png`;
+    imgCarta.classList.add('carta');
+    divCartasComputadora.append( imgCarta )
+
+    if (puntajeMinimo > 21) {
+        break;
+    }
+
+
+    }   while ( (puntosComputadora < puntajeMinimo) && (puntajeMinimo <= 21) );
+}
+
+
 const valor = valorCarta(pedirCarta());
 console.log(valor);
 
@@ -121,11 +145,35 @@ btnPedir.addEventListener('click', () => {
     divCartasJugador.append( imgCarta );
 
     if (puntosJugador > 21 ){
-        console.warn('PERDISTE');
+        console.warn('EL JUGADOR A PERDIDO');
         btnPedir.disabled = true;
+        btnDetener.disabled = true;
+        turnoComputadora(puntosJugador);
+        
+
     } else if ( puntosJugador === 21 ) {
         console.warn('GANASTE');
         btnPedir.disabled = true;
+        btnDetener.disabled = true;
+        turnoComputadora(puntosJugador);
     }
 })
 
+btnDetener.addEventListener('click', () => {
+
+    btnPedir.disabled = true;
+    btnDetener.disabled = true;
+
+    turnoComputadora(puntosJugador)
+
+    if (puntosComputadora > 21 ){
+        console.warn('LA COMPUTADORA A PERDIDO');
+        btnPedir.disabled = true;
+        turnoComputadora(puntosJugador);
+    
+    } else if ( puntosComputadora === 21 ) {
+        console.warn('GANO LA COMPUTADORA')
+    } else if ( puntosComputadora === puntosJugador ) {
+        console.warn('HA OCURRIDO UN EMPATE')
+    }
+})
