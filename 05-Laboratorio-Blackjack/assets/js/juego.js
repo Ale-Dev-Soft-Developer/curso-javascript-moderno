@@ -6,174 +6,179 @@
  * 2S = TWO OF SPADES (ESPADAS)
  */
 
+// ==================== VARIABLES ====================
 
 let deck = [];
+const tipos = ['C', 'D', 'H', 'S'];
+const especiales = ['A', 'J', 'Q', 'K'];
 
-const tipos = ['C','D','H','S']
-const especiales = ['A','J','Q','K']
-
-
-// Variables para almacenar puntos: 
+// Variables para almacenar puntos
 let puntosJugador = 0;
-let puntosComputadora =0
+let puntosComputadora = 0;
 
 
-// Referencias del HTML
-const btnPedir = document.querySelector('#btnPedir')
-const btnDetener = document.querySelector('#btnDetener')
+// ==================== REFERENCIAS DEL HTML ====================
+
+const btnPedir = document.querySelector('#btnPedir');
+const btnDetener = document.querySelector('#btnDetener');
+const btnNuevoJuego = document.querySelector('#btnNuevoJuego')
 
 const puntosHTML = document.querySelectorAll('small');
-const divCartasJugador = document.querySelector('#jugador-cartas')
-const divCartasComputadora = document.querySelector('#computadora-cartas')
+const divCartasJugador = document.querySelector('#jugador-cartas');
+const divCartasComputadora = document.querySelector('#computadora-cartas');
 
 
-
+// ==================== BARAJA ====================
 
 // Esta funcion crea una nueva baraja
 const crearDeck = () => {
-    
-    for(let i = 2; i <=10; i++){
-        for(let tipo of tipos) {
-            deck.push( i + tipo )
+
+    for (let i = 2; i <= 10; i++) {
+        for (let tipo of tipos) {
+            deck.push(i + tipo);
         }
     }
-    
-    for(let tipo of tipos) {
-        for( let esp of especiales ) {
-            deck.push( esp + tipo )
+
+    for (let tipo of tipos) {
+        for (let esp of especiales) {
+            deck.push(esp + tipo);
         }
     }
-    
-    // console.log(deck);    
+
     // arreglo barajeado con la libreria UNDERSCORE, metodo _.shuffle
-    deck = _.shuffle(deck)
-    console.log(deck);
-    return deck
-    
-}
+    deck = _.shuffle(deck);
+    // console.log(deck);
+    return deck;
+};
 
-let barajaJugador
-let barajarComputadora
-
+// Saca la ultima carta de la baraja
 const pedirCarta = () => {
 
-    if (deck.length === 0 ){
+    if (deck.length === 0) {
         throw 'No hay cartas en la Baraja';
     }
 
-    const carta = deck.pop()
-    // console.log(deck);
-    // console.log(carta);
-    
-    return carta
-}
+    return deck.pop();
+};
 
-
-// Invocacion de funciones 
-
-crearDeck()
-
-
-
-
-
-// este codigo se puede simplificar.
-// const valorCarta = (carta) => {
-
-//     const valor = carta.substring(0,carta.length - 1)
-//     let puntos = 0;
-
-    
-//     // metodo isNotaNumber (isNaN)
-//     if ( isNaN(valor) ) {
-//         console.log('No es un numero');
-//         puntos = (valor === 'A') ? 11 : 10;
-//         // Le digo, si es una A, entonces dale 11 puntos sino, Dale 10
-//         // En blackjack la A es la unica que vale 11
-//     } else {
-//         console.log('Es un numero');
-//         puntos = valor * 1;
-//     }
-//     console.log(puntos);
-    
-// }
-
+// Devuelve cuantos puntos vale una carta
 const valorCarta = (carta) => {
-    const valor = carta.substring(0,carta.length - 1);
+    const valor = carta.substring(0, carta.length - 1);
 
-    // ternario anidado
-    return ( isNaN(valor) ) ?
-        (valor === 'A') ? 11 : 10
-        : valor * 1 
-}
+    // ternario anidado: si no es numero, la A vale 11 y J, Q, K valen 10
+    return isNaN(valor)
+        ? (valor === 'A') ? 11 : 10
+        : valor * 1;
+};
 
-// Turno de la computadora
 
+// ==================== FUNCIONES DEL JUEGO ====================
+
+// Crea la imagen de la carta y la agrega a la mesa (jugador o computadora)
+const mostrarCarta = (carta, contenedor) => {
+    const imgCarta = document.createElement('img');
+    imgCarta.src = `assets/cartas/${carta}.png`;
+    imgCarta.classList.add('carta');
+    contenedor.append(imgCarta);
+};
+
+const desactivarAmbosBotones = () => {
+    btnDetener.disabled = true;
+    btnPedir.disabled = true;
+};
+
+// Se llama UNA sola vez, cuando la computadora termina su turno
+const determinarGanador = () => {
+
+    if (puntosJugador > 21) {
+        alert('EL JUGADOR HA PERDIDO, se paso de 21');
+    } else if (puntosComputadora > 21) {
+        alert('GANASTE, la computadora se paso de 21');
+    } else if (puntosComputadora === puntosJugador) {
+        alert('EMPATE, nadie gana');
+    } else if (puntosJugador > puntosComputadora) {
+        alert('GANASTE');
+    } else {
+        alert('COMPUTADORA GANA');
+    }
+};
+
+const reiniciarJuego = () => {
+    
+    console.clear();
+    
+    deck = []
+    deck = crearDeck();
+
+    // 2. Puntos en las variables
+    puntosJugador = 0;
+    puntosComputadora = 0;
+
+    // 3. Puntos en pantalla
+    puntosHTML[0].innerText = 0;
+    puntosHTML[1].innerText = 0;
+
+    // 4. Quitar las cartas de la mesa
+    divCartasJugador.innerHTML = '';
+    divCartasComputadora.innerHTML = '';
+
+    // 5. Volver a habilitar los botones
+    btnPedir.disabled = false;
+    btnDetener.disabled = false;
+
+};
+
+
+// Turno de la computadora: pide cartas hasta igualar o superar al jugador
 const turnoComputadora = (puntajeMinimo) => {
+
+    do {
+        const carta = pedirCarta();
+        puntosComputadora = puntosComputadora + valorCarta(carta);
+        puntosHTML[1].innerText = puntosComputadora;
+        mostrarCarta(carta, divCartasComputadora);
+
+        // Si el jugador ya se paso de 21, a la computadora le basta con una carta
+        if (puntajeMinimo > 21) {
+            break;
+        }
+
+    } while ((puntosComputadora < puntajeMinimo) && (puntajeMinimo <= 21));
+
     
-    do {const carta = pedirCarta()
-    puntosComputadora = puntosComputadora + valorCarta( carta );
-    puntosHTML[1].innerText = puntosComputadora;
+    setTimeout(() => {determinarGanador();}, 20);
 
-    const imgCarta = document.createElement('img');
-    imgCarta.src = `assets/cartas/${ carta }.png`;
-    imgCarta.classList.add('carta');
-    divCartasComputadora.append( imgCarta )
-
-    if (puntajeMinimo > 21) {
-        break;
-    }
+    
+};
 
 
-    }   while ( (puntosComputadora < puntajeMinimo) && (puntajeMinimo <= 21) );
-}
+// ==================== EVENTOS ====================
 
-
-const valor = valorCarta(pedirCarta());
-console.log(valor);
-
-// Evento
 btnPedir.addEventListener('click', () => {
-    
-    const carta = pedirCarta()
-    puntosJugador = puntosJugador + valorCarta( carta );
+
+    const carta = pedirCarta();
+    puntosJugador = puntosJugador + valorCarta(carta);
     puntosHTML[0].innerText = puntosJugador;
+    mostrarCarta(carta, divCartasJugador);
 
-    const imgCarta = document.createElement('img');
-    imgCarta.src = `assets/cartas/${ carta }.png`;
-    imgCarta.classList.add('carta');
-    divCartasJugador.append( imgCarta );
-
-    if (puntosJugador > 21 ){
-        console.warn('EL JUGADOR A PERDIDO');
-        btnPedir.disabled = true;
-        btnDetener.disabled = true;
-        turnoComputadora(puntosJugador);
-        
-
-    } else if ( puntosJugador === 21 ) {
-        console.warn('GANASTE');
-        btnPedir.disabled = true;
-        btnDetener.disabled = true;
+    // Si el jugador llega a 21 o se pasa, termina su turno y juega la computadora
+    if (puntosJugador >= 21) {
+        desactivarAmbosBotones();
         turnoComputadora(puntosJugador);
     }
-})
+});
 
 btnDetener.addEventListener('click', () => {
+    desactivarAmbosBotones();
+    turnoComputadora(puntosJugador);
+});
 
-    btnPedir.disabled = true;
-    btnDetener.disabled = true;
+// Boton para reiniciar todo el jeugo
+btnNuevoJuego.addEventListener('click', reiniciarJuego)
 
-    turnoComputadora(puntosJugador)
 
-    if (puntosComputadora > 21 ){
-        console.warn('LA COMPUTADORA A PERDIDO');
-        btnPedir.disabled = true;
-        turnoComputadora(puntosJugador);
-    
-    } else if ( puntosComputadora === 21 ) {
-        console.warn('GANO LA COMPUTADORA')
-    } else if ( puntosComputadora === puntosJugador ) {
-        console.warn('HA OCURRIDO UN EMPATE')
-    }
-})
+// ==================== INICIO ====================
+reiniciarJuego()
+
+
+console.log(deck);
