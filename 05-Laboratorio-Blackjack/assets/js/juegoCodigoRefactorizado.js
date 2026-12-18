@@ -5,8 +5,9 @@
  * 2H = TWO OF HEARTS (CORAZONES)
  * 2S = TWO OF SPADES (ESPADAS)
  */
+const miModulo = (() => {
 
-(() => {
+    "use strict"
 
     // ==================== VARIABLES ====================
 
@@ -41,13 +42,11 @@
         for (let i = 0; i < numJugadores; i++) {
             puntosJugadores.push(0);
         }
-
-        // 3. Puntos en pantalla
-        puntosHTML[0].innerText = 0;
-        puntosHTML[1].innerText = 0;
+        
+        puntosHTML.forEach( elemento => elemento.innerText = 0);
 
         // 4. Quitar las cartas de la mesa (jugador y computadora)
-        divCartasJugador.forEach( elem => elem.innerHTML = '' );
+        divCartasJugador.forEach( elemento => elemento.innerHTML = '' );
 
         // 5. Volver a habilitar los botones
         btnPedir.disabled = false;
@@ -191,4 +190,7 @@
 
     reiniciarJuego();
 
+return {
+    nuevoJuego: reiniciarJuego
+    };
 })();

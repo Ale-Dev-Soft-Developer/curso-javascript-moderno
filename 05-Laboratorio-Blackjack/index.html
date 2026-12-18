@@ -18,8 +18,8 @@
     <div class="row mt-2">
         <div id="divBotones" class="col text-center">
             <button id="btnNuevoJuego" class="btn btn-danger"> Nuevo Juego</button>
-            <button id="btnPedir" class="btn btn-primary"> Pedir Carta</button>
-            <button id="btnDetener" class="btn btn-primary"> Detener</button>
+            <button id="btnPedir" disabled="disabled" class="btn btn-primary"> Pedir Carta</button>
+            <button id="btnDetener" disabled="disabled" class="btn btn-primary"> Detener</button>
         </div>
     </div>
 
@@ -31,7 +31,7 @@
             </div>
         </div>
 
-    </div>
+    </div> 
 
 
     <div class="row container mt-3">
@@ -47,7 +47,15 @@
 
 
     <script src="assets/js/underscore-min.js" ></script>
-    <script src="assets/js/juegoCodigoRefactorizado.js" ></script>
+    <script src="assets/js/juegoCodigoRefactorizado-min.js" ></script>
+
+    <script>
+        console.log(miModulo);
+        
+
+        miModulo.nuevoJuego();
+
+    </script>
 
 </body>
 </html>
