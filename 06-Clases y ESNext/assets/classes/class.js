@@ -2,15 +2,28 @@
 
 class Persona{
 
-    nombre = '';
-    codigo = '';
-    frase = '' ;
+    // nombre = '';
+    // codigo = '';
+    // frase = '' ;
 
     constructor(nombre = 'Sin nombre', codigo = 'sin codigo', frase = 'sin frase') {
+
         this.codigo = codigo
         this.nombre = nombre
         this.frase = frase
     }
+
+    // SETS && GETS
+    // Buena practica es colocar los sett and getters despues del constructor y antes de los metodos.
+    set setComidaFavorita(comida) {
+        this.comida = comida.toUpperCase();
+    }
+
+    get getComidaFavorita() {
+        return `La comida favorita de ${this.nombre} es: ${this.comida}`;
+    }
+
+
 
     quienSoy() {
         console.log(`Soy ${this.nombre}, pero me dicen ${this.codigo} y mi frase es: ${this.frase}`);
@@ -28,7 +41,6 @@ class Persona{
 const saludo = new Persona('Alejandro', 'Jano', 'Queri toh');
 const saludo2 = new Persona('Pamela', 'Pame', 'NOO CREEO');
 
-console.log( saludo);
 console.log( saludo2);
 
 saludo.quienSoy();
@@ -36,3 +48,9 @@ saludo2.quienSoy();
 
 saludo.miFrase();
 saludo2.miFrase();
+
+saludo.setComidaFavorita = 'Pastel de Choclo';
+
+saludo.quienSoy();
+console.log( saludo);
+console.log(saludo.getComidaFavorita);
