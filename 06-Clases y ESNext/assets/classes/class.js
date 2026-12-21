@@ -2,15 +2,27 @@
 
 class Persona{
 
-    // nombre = '';
-    // codigo = '';
-    // frase = '' ;
+     static _conteo = 0;
+    
+    static get getConteo() {
+        return 'Cantidad de instancias: ' + Persona._conteo
+    }
+
+    static mensaje() {
+        console.log(`Hola a todos soy un metodo statico`);
+    }
+
+    nombre = '';
+    codigo = '';
+    frase = '' ;
 
     constructor(nombre = 'Sin nombre', codigo = 'sin codigo', frase = 'sin frase') {
 
         this.codigo = codigo
         this.nombre = nombre
         this.frase = frase
+
+        Persona._conteo++;
     }
 
     // SETS && GETS
@@ -54,3 +66,16 @@ saludo.setComidaFavorita = 'Pastel de Choclo';
 saludo.quienSoy();
 console.log( saludo);
 console.log(saludo.getComidaFavorita);
+
+// Persona._conteo = 2;
+console.log('Conteo statico', Persona._conteo);
+console.log(Persona.getConteo);
+Persona.mensaje()
+
+Persona.propiedadExterna = 'Hola que tal'
+console.log(Persona.propiedadExterna);
+console.log(Persona);
+
+
+
+
