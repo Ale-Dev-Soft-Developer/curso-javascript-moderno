@@ -16,6 +16,7 @@ class Rectangulo {
 
 const rectangulo = new Rectangulo(10,15)
 console.log(rectangulo);
+
 // esto provoca un error porque area fue mencionado como privado
-rectangulo.#area = 100;
-console.log(rectangulo);
+// rectangulo.#area = 100;
+
