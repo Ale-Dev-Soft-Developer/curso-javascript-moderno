@@ -75,7 +75,3 @@ Persona.mensaje()
 Persona.propiedadExterna = 'Hola que tal'
 console.log(Persona.propiedadExterna);
 console.log(Persona);
-
-
-
-
