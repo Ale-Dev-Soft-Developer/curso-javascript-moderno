@@ -1,0 +1,14 @@
+{
+  "command": "dev",
+  "root": "/Users/alejandrogutierrez/Desktop/Programación/Course Javascripts/vite-app",
+  "configFile": null,
+  "mode": "development",
+  "pid": 25676,
+  "startTime": "darwin:Tue Dec 22 13:02:06 2026",
+  "urls": {
+    "local": [
+      "http://localhost:5173/"
+    ],
+    "network": []
+  }
+}
