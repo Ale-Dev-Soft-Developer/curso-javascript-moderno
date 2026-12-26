@@ -5,6 +5,7 @@ import viteLogo from './assets/vite.svg'
 import { setupCounter } from './counter.js'
 import { environmentsComponent } from './concepts/01-environments.js'
 import { callbacksComponent } from './concepts/02-callbacks.js'
+import {promiseComponent} from './concepts/03-promises.js'
 
 document.querySelector('#app').innerHTML = `
 <section id="center">
@@ -64,4 +65,5 @@ document.querySelector('#app').innerHTML = `
 setupCounter(document.querySelector('.card'))
 
 // environmentsComponent()
-callbacksComponent(document.querySelector('.card'))
+// callbacksComponent(document.querySelector('.card'))
+promiseComponent(document.querySelector('.card'))

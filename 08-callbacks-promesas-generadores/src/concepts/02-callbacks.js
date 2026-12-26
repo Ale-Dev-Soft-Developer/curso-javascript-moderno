@@ -7,9 +7,10 @@ import { heroes } from '../data/heroes';
 
 export const callbacksComponent = (element) => {
     
-    const id = '5d86371f9f80b591f499df32'
+    const id = '5d86371f9f80b591f499df32';
+    const id2 = '5d86371f2343e37870b91ef1';
     
-    findHero(id, (error,heroe) => {
+    findHero(id, (error,heroe1) => {
         //Forma de decir que si no hay heroe, imprime esto
         // element.innerHTML = heroe?.name || 'No hay heroe';
         
@@ -18,10 +19,19 @@ export const callbacksComponent = (element) => {
             return;
         };
 
-        element.innerHTML = heroe?.name || 'No hay heroe';
+    findHero(id2, (error, heroe2) => {
+
+        if (error) {
+            element.innerHTML = error;
+            return;
+        };
+            element.innerHTML = heroe2.name;
+        
+
+        element.innerHTML = `Aqui estan los Heroes: [${heroe1.name}] // [${heroe2.name}]`;
+        
+        })
     });
-    
-    
 };
 
 
