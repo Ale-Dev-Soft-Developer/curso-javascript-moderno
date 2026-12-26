@@ -6,6 +6,9 @@ import { setupCounter } from './counter.js'
 import { environmentsComponent } from './concepts/01-environments.js'
 import { callbacksComponent } from './concepts/02-callbacks.js'
 import {promiseComponent} from './concepts/03-promises.js'
+import { promiseRaceComponent } from './concepts/04-promise-race.js'
+import { asyncComponent } from './concepts/05-async.js'
+import { asyncAwaitComponent } from './concepts/06-async-await.js'
 
 document.querySelector('#app').innerHTML = `
 <section id="center">
@@ -62,8 +65,12 @@ document.querySelector('#app').innerHTML = `
 <section id="spacer"></section>
 `
 
-setupCounter(document.querySelector('.card'))
+const element = document.querySelector('.card');
 
+// setupCounter(document.querySelector('.card'))
 // environmentsComponent()
 // callbacksComponent(document.querySelector('.card'))
-promiseComponent(document.querySelector('.card'))
+// promiseComponent(document.querySelector('.card'))
+// promiseRaceComponent(element)
+// asyncComponent(element);
+asyncAwaitComponent(element)
