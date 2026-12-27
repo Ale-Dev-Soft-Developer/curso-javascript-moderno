@@ -10,6 +10,8 @@ import { promiseRaceComponent } from './concepts/04-promise-race.js'
 import { asyncComponent } from './concepts/05-async.js'
 import { asyncAwaitComponent } from './concepts/06-async-await.js'
 import { asyncAwaitRace } from './concepts/07-async-await-race.js'
+import { forAwaitComponent } from './concepts/08-for-await.js'
+import { generatorFunctionsComponent } from './concepts/09-generators.js'
 
 document.querySelector('#app').innerHTML = `
 <section id="center">
@@ -75,4 +77,6 @@ const element = document.querySelector('.card');
 // promiseRaceComponent(element)
 // asyncComponent(element);
 // asyncAwaitComponent(element)
-asyncAwaitRace(element)
+// asyncAwaitRace(element)
+// forAwaitComponent(element)
+generatorFunctionsComponent(element)
