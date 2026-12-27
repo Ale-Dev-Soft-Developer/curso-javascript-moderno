@@ -12,6 +12,7 @@ import { asyncAwaitComponent } from './concepts/06-async-await.js'
 import { asyncAwaitRace } from './concepts/07-async-await-race.js'
 import { forAwaitComponent } from './concepts/08-for-await.js'
 import { generatorFunctionsComponent } from './concepts/09-generators.js'
+import { generatorAsyncComponent } from './concepts/10-generators-async.js'
 
 document.querySelector('#app').innerHTML = `
 <section id="center">
@@ -70,13 +71,14 @@ document.querySelector('#app').innerHTML = `
 
 const element = document.querySelector('.card');
 
-// setupCounter(document.querySelector('.card'))
-// environmentsComponent()
-// callbacksComponent(document.querySelector('.card'))
-// promiseComponent(document.querySelector('.card'))
-// promiseRaceComponent(element)
+// setupCounter(document.querySelector('.card'));
+// environmentsComponent();
+// callbacksComponent(document.querySelector('.card'));
+// promiseComponent(document.querySelector('.card'));
+// promiseRaceComponent(element);
 // asyncComponent(element);
-// asyncAwaitComponent(element)
-// asyncAwaitRace(element)
-// forAwaitComponent(element)
-generatorFunctionsComponent(element)
+// asyncAwaitComponent(element);
+// asyncAwaitRace(element);
+// forAwaitComponent(element);
+// generatorFunctionsComponent(element);
+generatorAsyncComponent(element);
