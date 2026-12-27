@@ -1,4 +1,4 @@
-
+import { getPokemonById } from "./actions/get-pokemon-by-id.action";
 
 
 /**
@@ -27,4 +27,6 @@ export const PokemonApp = (element) => {
     console.log(' Hola Mundo ');
     console.log(element);
   
+    getPokemonById(1)
+
 };
