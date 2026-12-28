@@ -1,4 +1,7 @@
 
+// aplicando memoria caché
+const pokemonCache = new Map();
+
 /**
  * 
  * FETCH Pokemon information from PokeAPI
@@ -6,6 +9,12 @@
  * @returns { Promise<Object> } Pokemon Information
  */
 export const getPokemonById = async (id) => {
+
+    //Si el id estaba en memoria cache entonces lo imprime de ahi y no vuelve a hacer la consulta.
+    if (pokemonCache.has(id)) {
+        console.log('Servido de caché');
+        return pokemonCache.get(id)
+    };
     
     // Lo mismo de abajo pero mucho mas ordenado
     try{
@@ -20,7 +29,9 @@ export const getPokemonById = async (id) => {
         
         console.log({pokemonData});
 
+        
         // Devolver los datos para que lleguen al .then() de quien llamo a la funcion
+        pokemonCache.set(id, pokemonData); 
         return pokemonData;
 
     } catch ( error ){
@@ -45,6 +56,5 @@ export const getPokemonById = async (id) => {
     // .catch(error => {
     //     console.warn(error);
     // })
-    
-    return{}
+
 }
