@@ -1,5 +1,7 @@
 
+import { User } from "../models/users";
 import { loadUserByPage } from "../use-cases/load-user-by-page";
+
 const state = {
     currentPage:0,
     users:[]
@@ -7,7 +9,13 @@ const state = {
 
 
 const loadNextPage = async () => {
-    await loadUserByPage(state.currentPage + 1)
+    
+    const users = await loadUserByPage(state.currentPage + 1);
+    if (users.length === 0) return;
+
+    state.currentPage += 1;
+    state.users = users;
+
 
 };
     
@@ -34,6 +42,17 @@ export default {
     onUserChanged,
     reloadPage,
 
-    getUser: () => [...state.users],
+
+    /**
+     * 
+     * @returns {User[]}
+     */
+    getUsers: () => [...state.users],
+
+
+     /**
+     * 
+     * @returns {Number}
+     */
     getCurrentPage: () => state.currentPage
 };

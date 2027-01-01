@@ -17,5 +17,4 @@ export const loadUserByPage = async (page = 1) => {
     const users =  dataUser.map(localHostUserToModel);
 
     return users;
-
 };
