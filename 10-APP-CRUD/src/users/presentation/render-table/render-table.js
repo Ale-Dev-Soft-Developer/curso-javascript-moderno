@@ -36,6 +36,8 @@ export const renderTable = (element) => {
     if (!table) {
         table = createTable();
         element.append(table);
+    
+    };
 
         // TO DO Listeners a la table
 
@@ -59,8 +61,4 @@ export const renderTable = (element) => {
         });
 
         table.querySelector('tbody').innerHTML = tableHTML;
-    };
-
-    
-
 };

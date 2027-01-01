@@ -20,7 +20,13 @@ const loadNextPage = async () => {
 };
     
 
-const loadPreviousPage = async () => {throw new Error("No implementado");}
+const loadPreviousPage = async () => {
+   
+    if (state.currentPage === 1) return ;
+    const users = await loadUserByPage(state.currentPage - 1);
+    state.users = users;
+    state.currentPage -= 1;
+};
 
 
 const onUserChanged = () => {throw new Error("No implementado");}
