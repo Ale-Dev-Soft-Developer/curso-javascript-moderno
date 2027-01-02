@@ -13,9 +13,8 @@ export const showModal = (idUsuario) => {
 export const hideModal = ( ) => {
     modal?.classList.add('hide-modal');
     
-    // TODO: Reset del formulario
-    
-
+    //! Si existe el formulario, lo reseteo para que no quede con los datos del usuario anterior
+    form?.reset();
 };
 
 
@@ -23,8 +22,10 @@ export const hideModal = ( ) => {
 /**
  * 
  * @param {HTMLDivElement} element 
+ * @param {(userLike) => Promise<void>} callback 
  */
-export const renderModal = (element) => {
+export const renderModal = (element, callback) => {
+    
     if (modal) return;
 
     modal = document.createElement('div');
@@ -40,9 +41,32 @@ export const renderModal = (element) => {
         };
     });
 
-    form.addEventListener('submit', (event) => {
+    form.addEventListener('submit', async (event) => {
         event.preventDefault();
-        console.log('Submit del formulario');
+        
+        const formData = new FormData( form );
+        const userLike = {};
+
+        for (const [key,value]  of formData) {
+            if (key === 'balance') {
+                userLike[key] = +value;
+                continue;
+            };
+
+            if (key === 'isActive') {
+                userLike[key] = (value === 'on') ? true : false;
+                continue;
+            };
+
+            userLike[key] = value;
+
+        };
+        console.log(userLike);
+        // TODO: guardar usuario
+        await callback( userLike );
+
+        hideModal();
+
     });
 
     element.append(modal);
