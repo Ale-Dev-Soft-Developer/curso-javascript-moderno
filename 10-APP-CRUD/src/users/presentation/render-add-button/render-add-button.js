@@ -1,4 +1,5 @@
 import './render-add-button.css';
+import { showModal } from '../render-modal/render-modal';
 
 
 
@@ -7,7 +8,7 @@ import './render-add-button.css';
  * @param {HTMLDivElement} element 
  */
 
-export const renderAddButton = (element, callback) => {
+export const renderAddButton = (element) => {
 
     const fadButton = document.createElement('button');
     fadButton.innerText = '+';
@@ -18,7 +19,7 @@ export const renderAddButton = (element, callback) => {
 
     // Accion del boton Agregar Usuario
     fadButton.addEventListener('click', () => {
-        throw Error('Funcion no implementada');
+        showModal();
     });
 
 
